@@ -3,812 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>存摺</title>
+<title>家庭存摺</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --navy:#1B2A4A;
-    --navy-deep:#101A30;
-    --paper:#FAF6EC;
-    --paper-line:#DBD0BC;
-    --ink:#2A2620;
-    --ink-soft:#6B6255;
-    --seal:#B23A2E;
-    --gold:#A6822E;
-    --gold-soft:#EFE3C4;
-  }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--navy-deep);
-    font-family:'Noto Sans TC',sans-serif;
-    color:var(--ink);
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    padding:24px 14px 80px;
-  }
-  .book{
-    width:100%;
-    max-width:520px;
-  }
-  .cover{
-    background:
-      radial-gradient(circle at 85% -10%, rgba(255,255,255,0.06), transparent 55%),
-      linear-gradient(155deg, var(--navy) 0%, var(--navy-deep) 100%);
-    border-radius:18px 18px 4px 4px;
-    padding:28px 24px 22px;
-    position:relative;
-    box-shadow:0 18px 40px rgba(0,0,0,0.45);
-    border:1px solid rgba(255,255,255,0.06);
-  }
-  .cover::after{
-    content:"";
-    position:absolute; left:0; top:0; bottom:0; width:10px;
-    background:repeating-linear-gradient(180deg, rgba(255,255,255,0.08) 0 2px, transparent 2px 6px);
-    border-radius:18px 0 0 4px;
-  }
-  .eyebrow{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px;
-    letter-spacing:.28em;
-    color:var(--gold-soft);
-    opacity:.75;
-    margin:0 0 6px 12px;
-  }
-  .title-row{display:flex; align-items:baseline; gap:14px; margin-left:12px;}
-  h1{
-    font-family:'Noto Serif TC',serif;
-    font-weight:900;
-    font-size:38px;
-    color:#fff;
-    margin:0;
-    letter-spacing:.06em;
-  }
-  .rate-badge{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:13px;
-    color:var(--navy-deep);
-    background:var(--gold-soft);
-    padding:4px 10px;
-    border-radius:100px;
-    font-weight:600;
-  }
-  .holder-row{
-    margin:18px 12px 2px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .holder-row label{font-size:12px; color:rgba(255,255,255,0.5);}
-  .holder-input{
-    font-family:'Noto Serif TC',serif;
-    font-size:19px;
-    font-weight:600;
-    color:#fff;
-    background:transparent;
-    border:none;
-    border-bottom:1px dashed rgba(255,255,255,0.3);
-    padding:2px 2px 4px;
-    flex:1;
-    outline:none;
-  }
-  .meta{
-    margin:10px 12px 0;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px;
-    color:rgba(255,255,255,0.4);
-  }
-
-  .summary{
-    background:var(--paper);
-    padding:22px 22px 8px;
-    position:relative;
-    background-image:repeating-linear-gradient(180deg, transparent 0 39px, var(--paper-line) 39px 40px);
-  }
-  .summary-grid{
-    display:flex;
-    gap:10px;
-    margin-bottom:14px;
-  }
-  .sum-card{
-    flex:1;
-    background:rgba(255,255,255,0.55);
-    border:1px solid var(--paper-line);
-    border-radius:10px;
-    padding:10px 12px;
-  }
-  .sum-card .label{font-size:11px; color:var(--ink-soft); letter-spacing:.05em;}
-  .sum-card .num{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:18px;
-    font-weight:600;
-    margin-top:3px;
-  }
-  .sum-card.total{background:var(--gold-soft); border-color:var(--gold);}
-  .sum-card.total .num{color:var(--navy-deep); font-size:20px;}
-  .sum-card.interest .num{color:var(--gold);}
-
-  .settle-btn{
-    width:100%;
-    background:none;
-    border:1px dashed var(--gold);
-    color:var(--gold);
-    font-family:'Noto Sans TC',sans-serif;
-    font-size:13px;
-    font-weight:700;
-    padding:9px;
-    border-radius:8px;
-    margin-bottom:14px;
-    cursor:pointer;
-  }
-  .settle-btn:active{background:var(--gold-soft);}
-
-  .ledger{
-    background:var(--paper);
-    padding:4px 22px 26px;
-    background-image:repeating-linear-gradient(180deg, transparent 0 47px, var(--paper-line) 47px 48px);
-    border-radius:4px 4px 14px 14px;
-    min-height:200px;
-  }
-  .ledger-head{
-    display:flex;
-    font-size:11px;
-    color:var(--ink-soft);
-    letter-spacing:.06em;
-    padding:6px 0;
-    border-bottom:1px solid var(--paper-line);
-    margin-bottom:2px;
-  }
-  .ledger-head span:nth-child(1){width:30%;}
-  .ledger-head span:nth-child(2){width:32%;}
-  .ledger-head span:nth-child(3){width:38%; text-align:right;}
-
-  .entry{
-    display:flex;
-    align-items:center;
-    padding:9px 0;
-    border-bottom:1px dotted var(--paper-line);
-    gap:6px;
-  }
-  .entry .date{width:30%; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft);}
-  .entry .desc{width:32%; font-size:13px; font-weight:500;}
-  .entry .desc .tag{
-    display:block; font-size:10px; font-weight:400; color:var(--ink-soft); margin-top:1px;
-  }
-  .entry .amt-block{width:38%; text-align:right;}
-  .entry .amt{font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600;}
-  .entry .amt.pos{color:#2E6B4F;}
-  .entry .amt.neg{color:var(--seal);}
-  .entry .bal{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:1px;}
-
-  .stamp{
-    width:30px; height:30px; margin-left:6px; flex-shrink:0;
-    border:1.4px solid var(--seal);
-    border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
-    background:rgba(178,58,46,0.04);
-    cursor:pointer;
-  }
-  .stamp img{width:92%; height:92%; object-fit:contain; filter:sepia(1) saturate(4) hue-rotate(-40deg) brightness(0.85);}
-
-  .empty{
-    text-align:center;
-    padding:40px 10px;
-    color:var(--ink-soft);
-    font-size:13px;
-  }
-
-  .fab{
-    position:fixed;
-    right:24px; bottom:28px;
-    width:58px; height:58px;
-    border-radius:50%;
-    background:var(--seal);
-    color:#fff;
-    font-size:30px;
-    border:none;
-    box-shadow:0 10px 24px rgba(178,58,46,0.45);
-    cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    line-height:0;
-  }
-
-  .overlay{
-    position:fixed; inset:0;
-    background:rgba(16,26,48,0.55);
-    display:none;
-    align-items:flex-end;
-    justify-content:center;
-    z-index:50;
-  }
-  .overlay.show{display:flex;}
-  .sheet{
-    background:var(--paper);
-    width:100%;
-    max-width:520px;
-    border-radius:20px 20px 0 0;
-    padding:20px 20px 26px;
-    max-height:88vh;
-    overflow-y:auto;
-  }
-  .sheet h2{
-    font-family:'Noto Serif TC',serif;
-    margin:0 0 16px;
-    font-size:20px;
-  }
-  .seg{
-    display:flex;
-    border:1px solid var(--paper-line);
-    border-radius:10px;
-    overflow:hidden;
-    margin-bottom:14px;
-  }
-  .seg button{
-    flex:1; border:none; background:transparent; padding:10px;
-    font-family:'Noto Sans TC',sans-serif; font-weight:600; font-size:14px;
-    color:var(--ink-soft); cursor:pointer;
-  }
-  .seg button.active.deposit{background:#2E6B4F; color:#fff;}
-  .seg button.active.withdraw{background:var(--seal); color:#fff;}
-
-  .field{margin-bottom:14px;}
-  .field label{display:block; font-size:12px; color:var(--ink-soft); margin-bottom:5px;}
-  .field input[type=number], .field input[type=date], .field input[type=text]{
-    width:100%;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:16px;
-    padding:10px 12px;
-    border:1px solid var(--paper-line);
-    border-radius:8px;
-    background:#fff;
-  }
-
-  .sig-wrap{
-    border:1px solid var(--paper-line);
-    border-radius:10px;
-    background:#fff;
-    position:relative;
-  }
-  .sig-wrap canvas{width:100%; height:150px; display:block; touch-action:none; border-radius:10px;}
-  .sig-hint{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    font-size:12px; color:#c8c0ae; pointer-events:none;
-  }
-  .sig-actions{display:flex; justify-content:flex-end; margin-top:6px;}
-  .sig-actions button{
-    background:none; border:none; color:var(--ink-soft); font-size:12px; text-decoration:underline; cursor:pointer;
-  }
-
-  .confirm-btn{
-    width:100%;
-    background:var(--navy);
-    color:#fff;
-    border:none;
-    padding:14px;
-    border-radius:10px;
-    font-size:16px;
-    font-weight:700;
-    margin-top:6px;
-    cursor:pointer;
-  }
-  .confirm-btn:disabled{opacity:.4;}
-  .cancel-btn{
-    width:100%;
-    background:none;
-    border:none;
-    color:var(--ink-soft);
-    padding:10px;
-    font-size:13px;
-    cursor:pointer;
-  }
-  .note{
-    font-size:12px;
-    color:var(--ink-soft);
-    background:var(--gold-soft);
-    border-radius:8px;
-    padding:10px 12px;
-    margin-bottom:14px;
-    line-height:1.5;
-  }
-
-  .status-bar{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-size:11px;
-    padding:8px 22px;
-    background:var(--paper);
-  }
-  .status-bar.warn{color:var(--seal);}
-  .status-bar.ok{color:#2E6B4F;}
-  .status-dot{width:7px; height:7px; border-radius:50%; background:currentColor; flex-shrink:0;}
-  .status-bar button{
-    margin-left:auto;
-    background:none; border:1px solid currentColor; color:inherit;
-    font-size:11px; padding:4px 9px; border-radius:100px; cursor:pointer;
-  }
-
-  .backup-text{
-    width:100%;
-    height:110px;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px;
-    border:1px solid var(--paper-line);
-    border-radius:8px;
-    padding:10px;
-    background:#fff;
-    resize:none;
-  }
-  .copy-btn{
-    width:100%;
-    margin-top:8px;
-    background:var(--navy);
-    color:#fff;
-    border:none;
-    padding:11px;
-    border-radius:8px;
-    font-size:14px;
-    font-weight:700;
-    cursor:pointer;
-  }
+:root{--navy:#1B2A4A;--navy-deep:#101A30;--paper:#FAF6EC;--paper-line:#DBD0BC;--ink:#2A2620;--ink-soft:#6B6255;--seal:#B23A2E;--gold:#A6822E;--gold-soft:#EFE3C4;--green:#2E6B4F;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0}body{background:var(--navy-deep);font-family:'Noto Sans TC',sans-serif;color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:18px 12px 90px}.book{width:100%;max-width:560px}
+.cover{background:radial-gradient(circle at 85% -10%,rgba(255,255,255,.07),transparent 55%),linear-gradient(155deg,var(--navy),var(--navy-deep));border-radius:18px 18px 4px 4px;padding:22px 20px 18px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.06)}.cover:after{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.08) 0 2px,transparent 2px 6px);border-radius:18px 0 0 4px}.eyebrow{font:11px 'IBM Plex Mono',monospace;letter-spacing:.25em;color:var(--gold-soft);opacity:.75;margin-left:10px}.title-row{display:flex;align-items:center;gap:10px;margin:4px 10px 0}h1{font:900 34px 'Noto Serif TC',serif;color:#fff;margin:0}.rate-badge{font:600 11px 'IBM Plex Mono',monospace;color:var(--navy-deep);background:var(--gold-soft);padding:4px 8px;border-radius:100px}.member-row{display:flex;gap:8px;margin:16px 10px 8px}.member-select{flex:1;padding:10px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:15px}.mini-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:9px;padding:0 12px;font-size:13px}.meta{margin:0 10px;font:11px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.45)}
+.status-bar{display:flex;align-items:center;gap:8px;font-size:11px;padding:8px 18px;background:var(--paper);color:var(--green)}.status-bar.warn{color:var(--seal)}.status-dot{width:7px;height:7px;border-radius:50%;background:currentColor}.status-bar button{margin-left:auto;background:none;border:1px solid currentColor;color:inherit;font-size:11px;padding:4px 9px;border-radius:100px}.summary{background:var(--paper);padding:14px 18px 12px;background-image:repeating-linear-gradient(180deg,transparent 0 39px,var(--paper-line) 39px 40px)}.account-tabs{display:flex;gap:8px;margin-bottom:12px;overflow:auto}.account-tab{flex:0 0 auto;border:1px solid var(--paper-line);background:rgba(255,255,255,.55);border-radius:9px;padding:8px 11px;font-size:12px}.account-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}.account-tab small{display:block;opacity:.7;margin-top:2px}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sum-card{background:rgba(255,255,255,.55);border:1px solid var(--paper-line);border-radius:10px;padding:9px}.sum-card .label{font-size:10px;color:var(--ink-soft)}.sum-card .num{font:600 17px 'IBM Plex Mono',monospace;margin-top:3px}.sum-card.interest .num{color:var(--gold)}.sum-card.total{background:var(--gold-soft);border-color:var(--gold)}.sum-card.total .num{color:var(--navy-deep)}.account-info{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:var(--ink-soft)}.account-info strong{color:var(--ink)}
+.ledger{background:var(--paper);padding:4px 18px 26px;background-image:repeating-linear-gradient(180deg,transparent 0 47px,var(--paper-line) 47px 48px);border-radius:4px 4px 14px 14px;min-height:220px}.ledger-head{display:grid;grid-template-columns:25% 29% 34% 12%;font-size:10px;color:var(--ink-soft);padding:6px 0;border-bottom:1px solid var(--paper-line)}.entry{display:grid;grid-template-columns:25% 29% 34% 12%;align-items:center;padding:9px 0;border-bottom:1px dotted var(--paper-line);gap:3px}.entry .date{font:11px 'IBM Plex Mono',monospace;color:var(--ink-soft)}.entry .desc{font-size:12px;font-weight:600}.entry .desc .tag{display:block;font-size:9px;font-weight:400;color:var(--ink-soft);margin-top:1px}.entry .amt-block{text-align:right}.entry .amt{font:600 13px 'IBM Plex Mono',monospace}.entry .amt.pos{color:var(--green)}.entry .amt.neg{color:var(--seal)}.entry .bal{font:10px 'IBM Plex Mono',monospace;color:var(--ink-soft);margin-top:1px}.sig-pair{display:flex;justify-content:flex-end;gap:2px}.stamp{width:26px;height:26px;border:1.3px solid var(--seal);border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(178,58,46,.04);cursor:pointer}.stamp img{width:94%;height:94%;object-fit:contain;filter:sepia(1) saturate(4) hue-rotate(-40deg) brightness(.85)}.empty{text-align:center;padding:42px 10px;color:var(--ink-soft);font-size:13px}.fab{position:fixed;right:22px;bottom:24px;width:58px;height:58px;border-radius:50%;background:var(--seal);color:#fff;font-size:29px;border:none;box-shadow:0 10px 24px rgba(178,58,46,.45);display:flex;align-items:center;justify-content:center}
+.overlay{position:fixed;inset:0;background:rgba(16,26,48,.58);display:none;align-items:flex-end;justify-content:center;z-index:50}.overlay.show{display:flex}.sheet{background:var(--paper);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 18px 26px;max-height:92vh;overflow-y:auto}.sheet h2{font:700 20px 'Noto Serif TC',serif;margin:0 0 14px}.sheet h3{font-size:13px;margin:16px 0 8px}.seg{display:flex;border:1px solid var(--paper-line);border-radius:10px;overflow:hidden;margin-bottom:12px}.seg button{flex:1;border:none;background:transparent;padding:10px;font-weight:600;font-size:13px;color:var(--ink-soft)}.seg button.active{background:var(--navy);color:#fff}.field{margin-bottom:12px}.field label{display:block;font-size:11px;color:var(--ink-soft);margin-bottom:5px}.field input,.field select,.field textarea{width:100%;font:15px 'IBM Plex Mono',monospace;padding:10px 11px;border:1px solid var(--paper-line);border-radius:8px;background:#fff}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}.note{font-size:11px;color:var(--ink-soft);background:var(--gold-soft);border-radius:8px;padding:9px 11px;line-height:1.5;margin-bottom:12px}.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sig-box{border:1px solid var(--paper-line);border-radius:10px;background:#fff;overflow:hidden}.sig-title{font-size:12px;font-weight:700;padding:8px 10px;background:#f4efe3}.sig-wrap{position:relative}.sig-wrap canvas{width:100%;height:135px;display:block;touch-action:none}.sig-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#c8c0ae;pointer-events:none}.sig-actions{display:flex;justify-content:flex-end;padding:4px 8px}.sig-actions button{background:none;border:none;color:var(--ink-soft);font-size:11px;text-decoration:underline}.confirm-btn{width:100%;background:var(--navy);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:700;margin-top:8px}.confirm-btn:disabled{opacity:.4}.cancel-btn{width:100%;background:none;border:none;color:var(--ink-soft);padding:10px;font-size:13px}.backup-text{width:100%;height:100px;font:11px 'IBM Plex Mono',monospace;border:1px solid var(--paper-line);border-radius:8px;padding:9px;background:#fff;resize:none}.copy-btn{width:100%;margin-top:7px;background:var(--navy);color:#fff;border:none;padding:11px;border-radius:8px;font-size:13px;font-weight:700}.member-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.member-item{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--paper-line);border-radius:9px;padding:9px}.member-item .name{flex:1}.danger{color:var(--seal);border-color:rgba(178,58,46,.3)}.small{font-size:11px;color:var(--ink-soft)}
+@media(max-width:420px){.summary-grid{grid-template-columns:1fr 1fr}.sum-card.total{grid-column:span 2}.sig-grid{grid-template-columns:1fr}.ledger-head,.entry{grid-template-columns:24% 28% 36% 12%}.entry .desc{font-size:11px}}
 </style>
 </head>
 <body>
-
 <div class="book">
   <div class="cover">
     <div class="eyebrow">FAMILY SAVINGS PASSBOOK</div>
-    <div class="title-row">
-      <h1>存摺</h1>
-      <span class="rate-badge" id="rateBadge">年息 5%</span>
-    </div>
-    <div class="holder-row">
-      <label>戶名</label>
-      <input class="holder-input" id="holderName" value="我的存摺" maxlength="20">
-    </div>
-    <div class="meta" id="acctMeta">開戶日期 —</div>
+    <div class="title-row"><h1>家庭存摺</h1><span class="rate-badge" id="rateBadge">定期 5%／活期 1%</span></div>
+    <div class="member-row"><select class="member-select" id="memberSelect"></select><button class="mini-btn" id="manageMembers">成員</button></div>
+    <div class="meta" id="acctMeta">尚未建立帳戶</div>
   </div>
-
-  <div class="status-bar ok" id="statusBar">
-    <span class="status-dot"></span>
-    <span id="statusText">已自動儲存</span>
-    <button id="backupBtn">備份 / 還原</button>
-  </div>
-
+  <div class="status-bar" id="statusBar"><span class="status-dot"></span><span id="statusText">已自動儲存（本機）</span><button id="backupBtn">備份 / 還原</button></div>
   <div class="summary">
+    <div class="account-tabs" id="accountTabs"></div>
     <div class="summary-grid">
-      <div class="sum-card">
-        <div class="label">本金</div>
-        <div class="num" id="principalNum">$0</div>
-      </div>
-      <div class="sum-card interest">
-        <div class="label">累積利息(未結算)</div>
-        <div class="num" id="interestNum">$0</div>
-      </div>
-      <div class="sum-card total">
-        <div class="label">總金額</div>
-        <div class="num" id="totalNum">$0</div>
-      </div>
+      <div class="sum-card"><div class="label">本金</div><div class="num" id="principalNum">$0</div></div>
+      <div class="sum-card interest"><div class="label">累積利息</div><div class="num" id="interestNum">$0</div></div>
+      <div class="sum-card total"><div class="label">目前總額</div><div class="num" id="totalNum">$0</div></div>
     </div>
-    <button class="settle-btn" id="settleBtn">將累積利息結算入本金</button>
+    <div class="account-info"><span id="accountTypeText">—</span><span>年息 <strong id="accountRateText">—</strong></span></div>
   </div>
-
   <div class="ledger">
-    <div class="ledger-head">
-      <span>日期</span><span>項目</span><span>金額 / 結存</span>
-    </div>
-    <div id="entries"></div>
-    <div class="empty" id="emptyMsg">還沒有任何紀錄，點右下角「+」新增第一筆存款</div>
+    <div class="ledger-head"><span>日期</span><span>項目</span><span>金額 / 結存</span><span>簽名</span></div>
+    <div id="entries"></div><div class="empty" id="emptyMsg">還沒有任何紀錄，點右下角「＋」新增第一筆存款</div>
   </div>
 </div>
+<button class="fab" id="fabAdd">＋</button>
 
-<button class="fab" id="fabAdd">+</button>
-
-<!-- Add transaction sheet -->
-<div class="overlay" id="overlay">
-  <div class="sheet">
-    <h2 id="sheetTitle">新增紀錄</h2>
-
-    <div id="txnFields">
-      <div class="seg" id="typeSeg">
-        <button class="deposit active" data-type="deposit">存入</button>
-        <button class="withdraw" data-type="withdraw">提出</button>
-      </div>
-      <div class="field">
-        <label>金額</label>
-        <input type="number" id="amountInput" inputmode="decimal" placeholder="0">
-      </div>
-      <div class="field">
-        <label>日期</label>
-        <input type="date" id="dateInput">
-      </div>
-    </div>
-
-    <div id="interestNote" class="note" style="display:none;"></div>
-
-    <div class="field">
-      <label>簽名確認</label>
-      <div class="sig-wrap">
-        <canvas id="sigCanvas"></canvas>
-        <div class="sig-hint" id="sigHint">在此簽名</div>
-      </div>
-      <div class="sig-actions"><button id="clearSig">清除重簽</button></div>
-    </div>
-
-    <button class="confirm-btn" id="confirmBtn" disabled>確認並蓋章</button>
-    <button class="cancel-btn" id="cancelBtn">取消</button>
-  </div>
+<!-- transaction -->
+<div class="overlay" id="txnOverlay"><div class="sheet"><h2 id="txnTitle">新增紀錄</h2><div id="txnFields">
+  <div class="seg" id="typeSeg"><button class="active" data-type="deposit">存入</button><button data-type="withdraw">提出</button></div>
+  <div class="two-col"><div class="field"><label>金額</label><input type="number" id="amountInput" inputmode="decimal" placeholder="0"></div><div class="field"><label>日期</label><input type="date" id="dateInput"></div></div>
 </div>
-
-<!-- Backup / restore sheet -->
-<div class="overlay" id="backupOverlay">
-  <div class="sheet">
-    <h2>備份 / 還原</h2>
-    <div class="note" id="backupNote">建議定期把下面這串備份碼複製起來，貼到「備忘錄」App 保存。之後如果資料不見了，把備份碼貼回下方輸入框就能救回來。</div>
-    <div class="field">
-      <label>目前備份碼(可複製)</label>
-      <textarea class="backup-text" id="backupOut" readonly></textarea>
-      <button class="copy-btn" id="copyBackupBtn">複製備份碼</button>
-    </div>
-    <div class="field">
-      <label>還原：貼上備份碼</label>
-      <textarea class="backup-text" id="backupIn" placeholder="貼上先前複製的備份碼"></textarea>
-      <button class="copy-btn" id="restoreBtn" style="background:var(--seal);">還原此備份碼</button>
-    </div>
-    <button class="cancel-btn" id="backupClose">關閉</button>
-  </div>
+<div class="note" id="txnNote"></div>
+<h3>雙方簽名</h3><div class="sig-grid">
+  <div class="sig-box"><div class="sig-title" id="sig1Title">家長簽名</div><div class="sig-wrap"><canvas id="sigCanvas1"></canvas><div class="sig-hint" id="sigHint1">請簽名</div></div><div class="sig-actions"><button id="clearSig1">清除重簽</button></div></div>
+  <div class="sig-box"><div class="sig-title" id="sig2Title">孩子簽名</div><div class="sig-wrap"><canvas id="sigCanvas2"></canvas><div class="sig-hint" id="sigHint2">請簽名</div></div><div class="sig-actions"><button id="clearSig2">清除重簽</button></div></div>
 </div>
+<button class="confirm-btn" id="confirmBtn" disabled>確認並蓋章</button><button class="cancel-btn" id="cancelBtn">取消</button></div></div>
 
-<!-- Signature zoom overlay -->
-<div class="overlay" id="zoomOverlay">
-  <div class="sheet" style="max-width:360px; text-align:center;">
-    <h2>簽名紀錄</h2>
-    <img id="zoomImg" style="max-width:100%; border:1px solid var(--paper-line); border-radius:8px;">
-    <button class="cancel-btn" id="zoomClose">關閉</button>
-  </div>
-</div>
+<!-- member/account manager -->
+<div class="overlay" id="managerOverlay"><div class="sheet"><h2>家庭成員／帳戶</h2><div class="note">資料只儲存在這台裝置的這個瀏覽器，不會上傳雲端。可用「備份 / 還原」把資料搬到其他裝置。</div><div class="member-list" id="memberList"></div><button class="copy-btn" id="addMemberBtn">＋ 新增家庭成員</button><button class="copy-btn" id="addAccountBtn" style="background:var(--green)">＋ 為目前成員新增帳戶</button><button class="cancel-btn" id="managerClose">關閉</button></div></div>
+
+<!-- member form -->
+<div class="overlay" id="memberFormOverlay"><div class="sheet"><h2>新增家庭成員</h2><div class="field"><label>成員名稱</label><input type="text" id="newMemberName" placeholder="例如：女兒"></div><button class="confirm-btn" id="saveMemberBtn">建立成員</button><button class="cancel-btn" id="cancelMemberBtn">取消</button></div></div>
+
+<!-- account form -->
+<div class="overlay" id="accountFormOverlay"><div class="sheet"><h2>新增帳戶</h2><div class="seg" id="accountTypeSeg"><button class="active" data-acctype="demand">活期 1%</button><button data-acctype="fixed">定期 5%</button></div><div class="field"><label>帳戶名稱</label><input type="text" id="accountNameInput" placeholder="例如：零用錢、教育金"></div><div class="field" id="maturityField" style="display:none"><label>定期到期日</label><input type="date" id="maturityInput"></div><div class="field"><label>年利率（可調整）</label><input type="number" id="rateInput" inputmode="decimal" step="0.01"></div><div class="note" id="accountNote">活期預設年息 1%。</div><button class="confirm-btn" id="saveAccountBtn">建立帳戶</button><button class="cancel-btn" id="cancelAccountBtn">取消</button></div></div>
+
+<!-- backup -->
+<div class="overlay" id="backupOverlay"><div class="sheet"><h2>備份 / 還原</h2><div class="note">建議定期把備份碼複製到備忘錄。換電腦或換瀏覽器時，將備份碼貼回即可完整還原家庭成員、帳戶、交易與簽名。</div><div class="field"><label>目前備份碼</label><textarea class="backup-text" id="backupOut" readonly></textarea><button class="copy-btn" id="copyBackupBtn">複製備份碼</button></div><div class="field"><label>貼上備份碼還原</label><textarea class="backup-text" id="backupIn" placeholder="貼上先前複製的備份碼"></textarea><button class="copy-btn" id="restoreBtn" style="background:var(--seal)">還原此備份碼</button></div><button class="cancel-btn" id="backupClose">關閉</button></div></div>
+
+<!-- signature viewer -->
+<div class="overlay" id="zoomOverlay"><div class="sheet"><h2>雙方簽名紀錄</h2><div class="sig-grid"><div><div class="small" id="zoom1Label">家長</div><img id="zoomImg1" style="width:100%;border:1px solid var(--paper-line);border-radius:8px;background:#fff"></div><div><div class="small" id="zoom2Label">孩子</div><img id="zoomImg2" style="width:100%;border:1px solid var(--paper-line);border-radius:8px;background:#fff"></div></div><button class="cancel-btn" id="zoomClose">關閉</button></div></div>
 
 <script>
-const RATE = 0.05;
-const DAY = 24*60*60*1000;
-let state = { holder: "我的存摺", createdAt: null, transactions: [] };
-let currentType = 'deposit';
-let pendingInterestSettle = null; // {amount, days}
-
-function fmt(n){
-  const sign = n < 0 ? "-" : "";
-  return sign + "$" + Math.round(Math.abs(n)).toLocaleString('zh-Hant-TW');
-}
-function todayISO(){ return new Date().toISOString().slice(0,10); }
-
-function computeAsOf(transactions, asOfDate){
-  const sorted = [...transactions].sort((a,b)=> new Date(a.date)-new Date(b.date));
-  let balance = 0;
-  let lastDate = sorted.length ? new Date(sorted[0].date) : asOfDate;
-  for(const t of sorted){
-    const d = new Date(t.date);
-    const days = Math.max(0,(d - lastDate)/DAY);
-    balance += balance * RATE * days/365;
-    balance += t.amount;
-    lastDate = d;
+const DAY=86400000, DEFAULT_FIXED_RATE=.05, DEFAULT_DEMAND_RATE=.01, KEY='family-passbook-v3', OLD_KEY='passbook:data';
+let state, selectedMemberId=null, selectedAccountId=null, currentType='deposit', currentAccType='demand', currentTxn=null;
+const $=id=>document.getElementById(id);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const fmt=n=>'$'+Math.round(Number(n)||0).toLocaleString('zh-Hant-TW');
+function defaultState(){const mid=uid('m'),aid=uid('a');return {version:3,settings:{fixedRate:DEFAULT_FIXED_RATE,demandRate:DEFAULT_DEMAND_RATE},members:[{id:mid,name:'家長',accounts:[{id:aid,name:'活期',type:'demand',rate:DEFAULT_DEMAND_RATE,openedAt:todayISO(),maturityDate:null,transactions:[]}]}]};}
+function getMember(){return state.members.find(m=>m.id===selectedMemberId)||state.members[0]}
+function getAccount(){const m=getMember();return m?.accounts.find(a=>a.id===selectedAccountId)||m?.accounts[0]}
+function normalize(){if(!state||!Array.isArray(state.members)||!state.members.length)state=defaultState();state.members.forEach(m=>{m.accounts=Array.isArray(m.accounts)?m.accounts:[];m.accounts.forEach(a=>{a.transactions=Array.isArray(a.transactions)?a.transactions:[];a.rate=typeof a.rate==='number'?a.rate:(a.type==='fixed'?state.settings.fixedRate:state.settings.demandRate);});if(!m.accounts.length)m.accounts.push({id:uid('a'),name:'活期',type:'demand',rate:state.settings.demandRate,openedAt:todayISO(),maturityDate:null,transactions:[]})});if(!selectedMemberId||!state.members.some(m=>m.id===selectedMemberId))selectedMemberId=state.members[0].id;const m=getMember();if(!selectedAccountId||!m.accounts.some(a=>a.id===selectedAccountId))selectedAccountId=m.accounts[0].id;}
+function setStatus(ok=true){$('statusBar').classList.toggle('warn',!ok);$('statusText').textContent=ok?'已自動儲存（本機）':'本機儲存失敗，請立即備份';}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));setStatus(true);return true}catch(e){setStatus(false);return false}}
+function load(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){state=JSON.parse(raw);normalize();setStatus(true)}
+  else{
+   const old=localStorage.getItem(OLD_KEY);
+   if(old){
+    const p=JSON.parse(old);
+    const mid=uid('m'),aid=uid('a');
+    const oldTx=Array.isArray(p.transactions)?p.transactions:[];
+    state={version:3,settings:{fixedRate:DEFAULT_FIXED_RATE,demandRate:DEFAULT_DEMAND_RATE},members:[{id:mid,name:p.holder||'家長',accounts:[{id:aid,name:'活期',type:'demand',rate:DEFAULT_DEMAND_RATE,openedAt:p.createdAt||todayISO(),maturityDate:null,transactions:oldTx.map((t,i)=>({...t,seq:i,signature1:t.signature||'',signature2:t.signature||'',signer1:(p.holder||'家長')+'／家長',signer2:'舊紀錄'}))}]}]};
+    normalize(); save();
+   }else{state=defaultState();normalize();save()}
   }
-  const daysToNow = Math.max(0,(asOfDate - lastDate)/DAY);
-  const accrued = balance * RATE * daysToNow/365;
-  return { principal: balance, accrued, total: balance + accrued, lastDate };
+ }catch(e){state=defaultState();normalize();setStatus(false)}
+ render()
 }
-
-let storageOK = true;
-
-function setStatus(ok){
-  const bar = document.getElementById('statusBar');
-  const text = document.getElementById('statusText');
-  bar.classList.toggle('ok', ok);
-  bar.classList.toggle('warn', !ok);
-  text.textContent = ok ? '已自動儲存' : '雲端同步失敗，請用「備份 / 還原」手動保存';
+function memberBalance(account,asOf=new Date()){
+ const tx=[...account.transactions].sort((a,b)=>a.date.localeCompare(b.date)||a.seq-b.seq);let principal=0,interest=0,last=new Date(account.openedAt||tx[0]?.date||todayISO());
+ for(const t of tx){const d=new Date(t.date);const days=Math.max(0,Math.floor((d-last)/DAY));interest+=principal*rateFor(account,last)*days/365;principal+=Number(t.amount)||0;last=d;}
+ const end=asOf;const days=Math.max(0,Math.floor((end-last)/DAY));interest+=principal*rateFor(account,last)*days/365;return {principal,interest,total:principal+interest};
 }
+function rateFor(account,date){if(account.type==='demand')return account.rate; if(account.maturityDate&&date>new Date(account.maturityDate+'T23:59:59'))return state.settings.demandRate; return account.rate;}
+function render(){normalize();const m=getMember(),a=getAccount(),b=memberBalance(a,new Date());$('memberSelect').innerHTML=state.members.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join('');$('memberSelect').value=m.id;$('rateBadge').textContent=`定期 ${(state.settings.fixedRate*100).toFixed(2).replace(/\.00$/,'')}%／活期 ${(state.settings.demandRate*100).toFixed(2).replace(/\.00$/,'')}%`;$('accountTabs').innerHTML=m.accounts.map(x=>`<button class="account-tab ${x.id===a.id?'active':''}" data-account="${x.id}">${escapeHtml(x.name)}<small>${x.type==='fixed'?'定期':'活期'} · ${(x.rate*100).toFixed(2)}%</small></button>`).join('');$('principalNum').textContent=fmt(b.principal);$('interestNum').textContent=fmt(b.interest);$('totalNum').textContent=fmt(b.total);$('accountTypeText').textContent=a.type==='fixed'?`定期｜到期 ${a.maturityDate||'未設定'}`:'活期';$('accountRateText').textContent=(a.rate*100).toFixed(2)+'%';$('acctMeta').textContent=`${m.name}｜${a.name}｜開戶 ${a.openedAt||'—'}`;renderLedger(a);}
+function renderLedger(a){const list=[...a.transactions].sort((x,y)=>y.date.localeCompare(x.date)||y.seq-x.seq);$('entries').innerHTML='';$('emptyMsg').style.display=list.length?'none':'block';const asc=[...a.transactions].sort((x,y)=>x.date.localeCompare(y.date)||x.seq-y.seq);let bal=0;const bm=new Map();for(const t of asc){bal+=Number(t.amount)||0;bm.set(t.id,bal)}for(const t of list){const label=t.type==='deposit'?'存入':t.type==='withdraw'?'提出':'其他';const el=document.createElement('div');el.className='entry';el.innerHTML=`<div class="date">${t.date}</div><div class="desc">${label}<span class="tag">雙方簽名確認</span></div><div class="amt-block"><div class="amt ${t.amount>=0?'pos':'neg'}">${t.amount>=0?'+':''}${fmt(t.amount)}</div><div class="bal">本金 ${fmt(bm.get(t.id)||0)}</div></div><div class="sig-pair">${t.signature1?`<div class="stamp" data-id="${t.id}" data-sig="1"><img src="${t.signature1}"></div>`:''}${t.signature2?`<div class="stamp" data-id="${t.id}" data-sig="2"><img src="${t.signature2}"></div>`:''}</div>`;$('entries').appendChild(el)}$('entries').querySelectorAll('.stamp').forEach(s=>s.addEventListener('click',()=>{const t=a.transactions.find(x=>x.id===s.dataset.id);$('zoomImg1').src=t.signature1;$('zoomImg2').src=t.signature2;$('zoom1Label').textContent=t.signer1||'家長';$('zoom2Label').textContent=t.signer2||'孩子';$('zoomOverlay').classList.add('show')}));}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buildBackupCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(state))))}
+function applyBackupCode(code){try{const p=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!p||!Array.isArray(p.members))throw 0;state=p;normalize();save();render();return true}catch(e){return false}}
 
-async function load(){
-  // 優先使用原本環境提供的 window.storage；一般 HTML/手機瀏覽器則改用 localStorage
-  try{
-    let raw = null;
-    if(window.storage){
-      const r = await window.storage.get('passbook:data');
-      raw = r && r.value ? r.value : null;
-    }else if(window.localStorage){
-      raw = localStorage.getItem('passbook:data');
-    }
-
-    if(raw){
-      const parsed = JSON.parse(raw);
-      state.holder = parsed.holder || state.holder;
-      state.createdAt = parsed.createdAt || null;
-      state.transactions = Array.isArray(parsed.transactions) ? parsed.transactions : [];
-    }
-    storageOK = true;
-    setStatus(true);
-  }catch(e){
-    storageOK = false;
-    setStatus(false);
-    console.warn('讀取儲存資料失敗', e);
-  }
-  document.getElementById('holderName').value = state.holder;
-  render();
-}
-
-async function save(){
-  const payload = JSON.stringify(state);
-  try{
-    // 有 ChatGPT storage 時使用它；沒有時使用瀏覽器 localStorage
-    if(window.storage){
-      const result = await window.storage.set('passbook:data', payload);
-      if(!result) throw new Error('window.storage.set 未回傳成功');
-    }else if(window.localStorage){
-      localStorage.setItem('passbook:data', payload);
-    }else{
-      throw new Error('此瀏覽器沒有可用的本機儲存空間');
-    }
-    storageOK = true;
-    setStatus(true);
-    return true;
-  }catch(e){
-    storageOK = false;
-    setStatus(false);
-    console.warn('自動儲存失敗，請使用「備份 / 還原」手動保存', e);
-    return false;
-  }
-}
-
-function buildBackupCode(){
-  return btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-}
-function applyBackupCode(code){
-  try{
-    const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-    if(!parsed || !Array.isArray(parsed.transactions)) throw new Error('格式不正確');
-    state.holder = parsed.holder || state.holder;
-    state.createdAt = parsed.createdAt || null;
-    state.transactions = parsed.transactions;
-    document.getElementById('holderName').value = state.holder;
-    render();
-    save();
-    return true;
-  }catch(e){
-    return false;
-  }
-}
-
-document.getElementById('backupBtn').addEventListener('click', ()=>{
-  document.getElementById('backupOut').value = buildBackupCode();
-  document.getElementById('backupIn').value = '';
-  document.getElementById('backupOverlay').classList.add('show');
-});
-document.getElementById('backupClose').addEventListener('click', ()=>{
-  document.getElementById('backupOverlay').classList.remove('show');
-});
-document.getElementById('copyBackupBtn').addEventListener('click', async ()=>{
-  const ta = document.getElementById('backupOut');
-  ta.select(); ta.setSelectionRange(0, 999999);
-  try{
-    await navigator.clipboard.writeText(ta.value);
-    const btn = document.getElementById('copyBackupBtn');
-    const orig = btn.textContent;
-    btn.textContent = '已複製！';
-    setTimeout(()=>{ btn.textContent = orig; }, 1500);
-  }catch(e){
-    /* clipboard blocked — text is already selected for manual copy */
-  }
-});
-document.getElementById('restoreBtn').addEventListener('click', ()=>{
-  const code = document.getElementById('backupIn').value;
-  if(!code.trim()) return;
-  const ok = applyBackupCode(code);
-  const btn = document.getElementById('restoreBtn');
-  btn.textContent = ok ? '還原成功！' : '備份碼無法辨識';
-  setTimeout(()=>{ btn.textContent = '還原此備份碼'; }, 1800);
-  if(ok){ setTimeout(()=>document.getElementById('backupOverlay').classList.remove('show'), 900); }
-});
-
-function render(){
-  const now = new Date();
-  const {principal, accrued, total} = computeAsOf(state.transactions, now);
-  document.getElementById('principalNum').textContent = fmt(principal);
-  document.getElementById('interestNum').textContent = fmt(accrued);
-  document.getElementById('totalNum').textContent = fmt(total);
-
-  if(state.createdAt){
-    document.getElementById('acctMeta').textContent = "開戶日期 " + state.createdAt;
-  }
-
-  const list = [...state.transactions].sort((a,b)=> new Date(b.date)-new Date(a.date) || b._seq-a._seq);
-  const wrap = document.getElementById('entries');
-  wrap.innerHTML = "";
-  document.getElementById('emptyMsg').style.display = list.length ? 'none' : 'block';
-
-  let running = {}; // recompute running balance forward for display
-  const asc = [...state.transactions].sort((a,b)=> new Date(a.date)-new Date(b.date) || a._seq-b._seq);
-  let bal = 0, lastDate = asc.length? new Date(asc[0].date): now;
-  const balanceAfter = new Map();
-  for(const t of asc){
-    const d = new Date(t.date);
-    const days = Math.max(0,(d-lastDate)/DAY);
-    bal += bal*RATE*days/365;
-    bal += t.amount;
-    lastDate = d;
-    balanceAfter.set(t.id, bal);
-  }
-
-  for(const t of list){
-    const el = document.createElement('div');
-    el.className = 'entry';
-    const label = t.type === 'deposit' ? '存入' : t.type === 'withdraw' ? '提出' : '利息入帳';
-    const cls = t.amount >= 0 ? 'pos' : 'neg';
-    el.innerHTML = `
-      <div class="date">${t.date}</div>
-      <div class="desc">${label}<span class="tag">${t.type==='interest' ? '家長結算確認' : '已簽名確認'}</span></div>
-      <div class="amt-block">
-        <div class="amt ${cls}">${t.amount>=0?'+':''}${fmt(t.amount)}</div>
-        <div class="bal">結存 ${fmt(balanceAfter.get(t.id) ?? 0)}</div>
-      </div>
-      <div class="stamp" data-sig="${t.id}"><img src="${t.signature}"></div>
-    `;
-    wrap.appendChild(el);
-  }
-  wrap.querySelectorAll('.stamp').forEach(s=>{
-    s.addEventListener('click', ()=>{
-      const t = state.transactions.find(x=>x.id === s.dataset.sig);
-      document.getElementById('zoomImg').src = t.signature;
-      document.getElementById('zoomOverlay').classList.add('show');
-    });
-  });
-}
-
-// --- Signature canvas ---
-const canvas = document.getElementById('sigCanvas');
-const ctx = canvas.getContext('2d');
-let drawing = false, hasSig = false;
-
-function resizeCanvas(){
-  const rect = canvas.getBoundingClientRect();
-  const ratio = window.devicePixelRatio || 1;
-  canvas.width = rect.width * ratio;
-  canvas.height = rect.height * ratio;
-  ctx.scale(ratio, ratio);
-  ctx.lineWidth = 2.4;
-  ctx.lineCap = 'round';
-  ctx.strokeStyle = '#1B2A4A';
-}
-function getPos(e){
-  const rect = canvas.getBoundingClientRect();
-  const p = e.touches ? e.touches[0] : e;
-  return { x: p.clientX - rect.left, y: p.clientY - rect.top };
-}
-function start(e){
-  e.preventDefault();
-  drawing = true;
-  const {x,y} = getPos(e);
-  ctx.beginPath();
-  ctx.moveTo(x,y);
-  document.getElementById('sigHint').style.display='none';
-}
-function move(e){
-  if(!drawing) return;
-  e.preventDefault();
-  const {x,y} = getPos(e);
-  ctx.lineTo(x,y);
-  ctx.stroke();
-  hasSig = true;
-  updateConfirmState();
-}
-function end(){ drawing = false; }
-['mousedown','touchstart'].forEach(ev=>canvas.addEventListener(ev,start));
-['mousemove','touchmove'].forEach(ev=>canvas.addEventListener(ev,move));
-['mouseup','mouseleave','touchend'].forEach(ev=>canvas.addEventListener(ev,end));
-
-document.getElementById('clearSig').addEventListener('click', ()=>{
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  hasSig = false;
-  document.getElementById('sigHint').style.display='flex';
-  updateConfirmState();
-});
-
-function updateConfirmState(){
-  const amt = parseFloat(document.getElementById('amountInput').value);
-  const isInterestFlow = pendingInterestSettle !== null;
-  const ok = hasSig && (isInterestFlow || (amt && amt > 0));
-  document.getElementById('confirmBtn').disabled = !ok;
-}
-
-// --- Sheet open/close ---
-const overlay = document.getElementById('overlay');
-function openSheet(interestFlow){
-  pendingInterestSettle = interestFlow || null;
-  document.getElementById('sheetTitle').textContent = interestFlow ? '結算利息入本金' : '新增紀錄';
-  document.getElementById('txnFields').style.display = interestFlow ? 'none' : 'block';
-  const note = document.getElementById('interestNote');
-  if(interestFlow){
-    note.style.display='block';
-    note.textContent = `將把目前累積利息 ${fmt(interestFlow.amount)} 併入本金，需家長簽名確認。`;
-  } else {
-    note.style.display='none';
-    document.getElementById('dateInput').value = todayISO();
-    document.getElementById('amountInput').value = '';
-    setType('deposit');
-  }
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  hasSig = false;
-  document.getElementById('sigHint').style.display='flex';
-  updateConfirmState();
-  overlay.classList.add('show');
-  requestAnimationFrame(resizeCanvas);
-}
-function closeSheet(){ overlay.classList.remove('show'); }
-
-document.getElementById('fabAdd').addEventListener('click', ()=>openSheet(null));
-document.getElementById('cancelBtn').addEventListener('click', closeSheet);
-document.getElementById('amountInput').addEventListener('input', updateConfirmState);
-
-function setType(type){
-  currentType = type;
-  document.querySelectorAll('#typeSeg button').forEach(b=>{
-    b.classList.toggle('active', b.dataset.type === type);
-  });
-}
-document.getElementById('typeSeg').addEventListener('click', (e)=>{
-  const btn = e.target.closest('button');
-  if(!btn) return;
-  setType(btn.dataset.type);
-});
-
-document.getElementById('settleBtn').addEventListener('click', ()=>{
-  const {accrued} = computeAsOf(state.transactions, new Date());
-  if(accrued <= 0){ return; }
-  openSheet({ amount: Math.round(accrued*100)/100 });
-});
-
-document.getElementById('confirmBtn').addEventListener('click', ()=>{
-  const sigData = canvas.toDataURL('image/png');
-  const id = 't' + Date.now() + Math.random().toString(36).slice(2,7);
-
-  if(pendingInterestSettle){
-    state.transactions.push({
-      id, _seq: state.transactions.length,
-      type: 'interest',
-      amount: pendingInterestSettle.amount,
-      date: todayISO(),
-      signature: sigData
-    });
-  } else {
-    const amtRaw = parseFloat(document.getElementById('amountInput').value);
-    const date = document.getElementById('dateInput').value || todayISO();
-    const amount = currentType === 'withdraw' ? -Math.abs(amtRaw) : Math.abs(amtRaw);
-    state.transactions.push({
-      id, _seq: state.transactions.length,
-      type: currentType,
-      amount, date,
-      signature: sigData
-    });
-    if(!state.createdAt || date < state.createdAt) state.createdAt = date;
-  }
-  save();
-  render();
-  closeSheet();
-});
-
-document.getElementById('holderName').addEventListener('change', (e)=>{
-  state.holder = e.target.value || '我的存摺';
-  save();
-});
-
-document.getElementById('zoomClose').addEventListener('click', ()=>{
-  document.getElementById('zoomOverlay').classList.remove('show');
-});
-
-window.addEventListener('resize', ()=>{ if(overlay.classList.contains('show')) resizeCanvas(); });
-
+// members
+$('memberSelect').addEventListener('change',e=>{selectedMemberId=e.target.value;selectedAccountId=getMember().accounts[0].id;render();});$('manageMembers').addEventListener('click',()=>{renderMemberList();$('managerOverlay').classList.add('show')});$('managerClose').addEventListener('click',()=>close('managerOverlay'));$('addMemberBtn').addEventListener('click',()=>{$('newMemberName').value='';$('memberFormOverlay').classList.add('show')});$('cancelMemberBtn').addEventListener('click',()=>close('memberFormOverlay'));$('saveMemberBtn').addEventListener('click',()=>{const name=$('newMemberName').value.trim();if(!name)return;const m={id:uid('m'),name,accounts:[{id:uid('a'),name:'活期',type:'demand',rate:state.settings.demandRate,openedAt:todayISO(),maturityDate:null,transactions:[]}]};state.members.push(m);selectedMemberId=m.id;selectedAccountId=m.accounts[0].id;save();close('memberFormOverlay');renderMemberList();render()});
+function renderMemberList(){$('memberList').innerHTML=state.members.map(m=>`<div class="member-item"><span class="name">${escapeHtml(m.name)} <span class="small">${m.accounts.length} 個帳戶</span></span><button class="mini-btn" data-m="${m.id}" data-action="rename">改名</button><button class="mini-btn danger" data-m="${m.id}" data-action="delete">刪除</button></div>`).join('');$('memberList').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.m,act=b.dataset.action;if(act==='rename'){const m=state.members.find(x=>x.id===id);const n=prompt('新的成員名稱',m.name);if(n?.trim()){m.name=n.trim();save();renderMemberList();render()}}else if(state.members.length>1&&act==='delete'){if(confirm('刪除成員及其所有帳戶、交易與簽名？')){state.members=state.members.filter(x=>x.id!==id);normalize();save();renderMemberList();render()}}}));}
+$('addAccountBtn').addEventListener('click',()=>{currentAccType='demand';setupAccountForm();$('accountFormOverlay').classList.add('show')});$('cancelAccountBtn').addEventListener('click',()=>close('accountFormOverlay'));$('accountTypeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;currentAccType=b.dataset.acctype;setupAccountForm()});function setupAccountForm(){document.querySelectorAll('#accountTypeSeg button').forEach(b=>b.classList.toggle('active',b.dataset.acctype===currentAccType));$('rateInput').value=((currentAccType==='fixed'?state.settings.fixedRate:state.settings.demandRate)*100).toFixed(2);$('accountNameInput').value=currentAccType==='fixed'?'定期':'活期';$('maturityField').style.display=currentAccType==='fixed'?'block':'none';if(currentAccType==='fixed'){$('maturityInput').value=addMonths(todayISO(),12)}$('accountNote').textContent=currentAccType==='fixed'?'定期預設年息 5%。到期前按定期利率計息；到期後改按活期利率計息。':'活期預設年息 1%。可直接調整利率。'}
+$('saveAccountBtn').addEventListener('click',()=>{const m=getMember(),name=$('accountNameInput').value.trim()|| (currentAccType==='fixed'?'定期':'活期'),rate=parseFloat($('rateInput').value)/100;if(!isFinite(rate)||rate<0)return;const a={id:uid('a'),name,type:currentAccType,rate,openedAt:todayISO(),maturityDate:currentAccType==='fixed'?$('maturityInput').value:null,transactions:[]};m.accounts.push(a);selectedAccountId=a.id;save();close('accountFormOverlay');close('managerOverlay');render()});
+function addMonths(iso,n){const d=new Date(iso+'T12:00:00');d.setMonth(d.getMonth()+n);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+$('accountTabs').addEventListener('click',e=>{const b=e.target.closest('[data-account]');if(b){selectedAccountId=b.dataset.account;render()}});
+// transaction + signatures
+$('fabAdd').addEventListener('click',()=>openTxn());$('cancelBtn').addEventListener('click',()=>close('txnOverlay'));$('typeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){currentType=b.dataset.type;document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.toggle('active',x===b));updateConfirm()}});$('amountInput').addEventListener('input',updateConfirm);
+function setupCanvas(id){const c=$(id),ctx=c.getContext('2d');let drawing=false,has=false;function resize(){const r=c.getBoundingClientRect(),ratio=devicePixelRatio||1;c.width=r.width*ratio;c.height=r.height*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.strokeStyle='#1B2A4A'}function pos(e){const r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return{x:p.clientX-r.left,y:p.clientY-r.top}}function start(e){e.preventDefault();drawing=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);$(id==='sigCanvas1'?'sigHint1':'sigHint2').style.display='none'}function move(e){if(!drawing)return;e.preventDefault();const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();has=true;updateConfirm()}function clear(){ctx.clearRect(0,0,c.width,c.height);has=false;$(id==='sigCanvas1'?'sigHint1':'sigHint2').style.display='flex';updateConfirm()}['mousedown','touchstart'].forEach(x=>c.addEventListener(x,start));['mousemove','touchmove'].forEach(x=>c.addEventListener(x,move));['mouseup','mouseleave','touchend'].forEach(x=>c.addEventListener(x,()=>drawing=false));return{c,resize,clear,has:()=>has,data:()=>c.toDataURL('image/png')}}
+const sig1=setupCanvas('sigCanvas1'),sig2=setupCanvas('sigCanvas2');$('clearSig1').addEventListener('click',sig1.clear);$('clearSig2').addEventListener('click',sig2.clear);
+function openTxn(){const m=getMember(),a=getAccount();currentTxn=null;$('txnTitle').textContent=`${m.name}｜${a.name}`;$('dateInput').value=todayISO();$('amountInput').value='';$('txnNote').textContent=a.type==='fixed'&&a.maturityDate?`定期年息 ${(a.rate*100).toFixed(2)}%，到期日 ${a.maturityDate}。雙方簽名後才會記帳。`:`${a.type==='fixed'?'定期':'活期'}年息 ${(a.rate*100).toFixed(2)}%。雙方簽名後才會記帳。`;$('sig1Title').textContent=m.name+'／家長';$('sig2Title').textContent='孩子／共同簽名';clearSigAll();$('txnOverlay').classList.add('show');requestAnimationFrame(()=>{sig1.resize();sig2.resize()})}
+function clearSigAll(){sig1.clear();sig2.clear()}
+function updateConfirm(){const ok=Number($('amountInput').value)>0&&sig1.has()&&sig2.has();$('confirmBtn').disabled=!ok}
+$('confirmBtn').addEventListener('click',()=>{const a=getAccount(),amount=parseFloat($('amountInput').value);if(!(amount>0)||!sig1.has()||!sig2.has())return;const date=$('dateInput').value||todayISO();const signed1=sig1.data(),signed2=sig2.data();a.transactions.push({id:uid('t'),seq:a.transactions.length,type:currentType,amount:currentType==='withdraw'?-Math.abs(amount):Math.abs(amount),date,signature1:signed1,signature2:signed2,signer1:getMember().name+'／家長',signer2:'孩子／共同簽名'});save();render();close('txnOverlay')});
+// backup
+$('backupBtn').addEventListener('click',()=>{$('backupOut').value=buildBackupCode();$('backupIn').value='';$('backupOverlay').classList.add('show')});$('backupClose').addEventListener('click',()=>close('backupOverlay'));$('copyBackupBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('backupOut').value);$('copyBackupBtn').textContent='已複製！';setTimeout(()=>$('copyBackupBtn').textContent='複製備份碼',1400)}catch(e){$('backupOut').select()}});$('restoreBtn').addEventListener('click',()=>{const ok=applyBackupCode($('backupIn').value);$('restoreBtn').textContent=ok?'還原成功！':'備份碼無法辨識';setTimeout(()=>{$('restoreBtn').textContent='還原此備份碼'},1400);if(ok)setTimeout(()=>close('backupOverlay'),700)});
+$('zoomClose').addEventListener('click',()=>close('zoomOverlay'));
+function close(id){$(id).classList.remove('show')}
+window.addEventListener('resize',()=>{if($('txnOverlay').classList.contains('show')){sig1.resize();sig2.resize()}});
 load();
 </script>
-</body>
-</html>
+</body></html>
